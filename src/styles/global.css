@@ -1,0 +1,158 @@
+@import "../../node_modules/normalize.css/normalize.css";
+@font-face {
+  font-family: "Montserrat-Bold", serif;
+  font-weight: 700;
+  font-style: normal;
+  src: url("../../public/fonts/AnyConv.com__Montserrat-Bold.woff2") format("woff2"), url("../../public/fonts/AnyConv.com__Montserrat-Bold.woff") format("woff"), url("../../public/fonts/AnyConv.com__Montserrat-Bold.eot") format("eot");
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenSans-Medium", serif;
+  font-weight: 500;
+  font-style: normal;
+  src: url("../../public/fonts/AnyConv.com__OpenSans-Medium.woff2") format("woff2"), url("../../public/fonts/AnyConv.com__OpenSans-Medium.woff") format("woff"), url("../../public/fonts/AnyConv.com__OpenSans-Medium.eot") format("eot");
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenSans-Regular", serif;
+  font-weight: 400;
+  font-style: normal;
+  src: url("../../public/fonts/AnyConv.com__OpenSans-Regular.woff2") format("woff2"), url("../../public/fonts/AnyConv.com__OpenSans-Regular.woff") format("woff"), url("../../public/fonts/AnyConv.com__OpenSans-Regular.eot") format("eot");
+  font-display: swap;
+}
+:root {
+  font-family: "OpenSans-Regular", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  background-color: #ffffff;
+  color: #333;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: OpenSans-Medium, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  body {
+    font-family: OpenSans-Medium, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+}
+@media (min-width: 1024px) {
+  body {
+    font-family: OpenSans-Medium, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+}
+
+h1 {
+  font-family: Montserrat-Bold, sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: #262626;
+}
+@media (min-width: 768px) {
+  h1 {
+    font-family: Montserrat-Bold, sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+}
+@media (min-width: 1024px) {
+  h1 {
+    font-family: Montserrat-Bold, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.7;
+  }
+}
+
+h2 {
+  font-family: Montserrat-Bold, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #434343;
+}
+@media (min-width: 768px) {
+  h2 {
+    font-family: Montserrat-Bold, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+@media (min-width: 1024px) {
+  h2 {
+    font-family: Montserrat-Bold, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+
+h3 {
+  color: #595959;
+}
+
+p,
+div,
+span {
+  color: #8c8c8c;
+}
+
+.custom-icon {
+  font-size: 20px;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .custom-icon {
+    font-size: 22px;
+  }
+}
+
+.noLinkStyle {
+  outline: none;
+  text-decoration: none;
+}
+
+.productsGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 640px) {
+  .productsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 950px) {
+  .productsGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1150px) {
+  .productsGrid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+@media (min-width: 1350px) {
+  .productsGrid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}/*# sourceMappingURL=global.css.map */

@@ -1,0 +1,78 @@
+.selectContainer {
+  position: relative;
+  width: 150px;
+  margin-bottom: 10px;
+}
+.selectContainer .selectHeader {
+  border: 2px solid #83bf46;
+  border-radius: 5px;
+  background: #263750;
+  color: rgb(212, 212, 212);
+  padding: 5px 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.selectContainer .selectHeader .selectCross {
+  font-size: 16px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.selectContainer .selectHeader .selectCross:hover {
+  color: #83bf46;
+  transition: 0.4s;
+}
+.selectContainer .selectHeader .selectArrow {
+  transition: transform 0.2s;
+  font-size: 12px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  transform: rotate(0deg);
+}
+.selectContainer .selectHeader .openSelectArrow {
+  transform: rotate(180deg);
+}
+.selectContainer .optionsList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #f1f1f1;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.selectContainer .optionsList::-webkit-scrollbar {
+  width: 8px;
+}
+.selectContainer .optionsList::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  margin: 4px 0;
+}
+.selectContainer .optionsList::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+  margin-right: 4px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.selectContainer .optionsList .optionItem {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: normal;
+}
+.selectContainer .optionsList .optionItem:hover {
+  background: rgb(188, 214, 163);
+}
+.selectContainer .optionsList .selectedOptionItem {
+  font-weight: bold;
+}/*# sourceMappingURL=Selects.module.css.map */
