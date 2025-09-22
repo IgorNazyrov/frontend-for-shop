@@ -1,4 +1,4 @@
-import type { Product } from "./apiTypes";
+import type { Product } from "./productTypes";
 
 export interface CartItem extends Product {
   quantity: number

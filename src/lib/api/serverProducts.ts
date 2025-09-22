@@ -7,7 +7,7 @@ export async function getServerCategories() {
     const responce = await apiClient("allCategories", "GET")
     return responce
   } catch (error) {
-    console.error("Fetch error: ", error);
+    console.error("Fetch error categories: ", error);
     return [];
   }
 }
@@ -18,7 +18,7 @@ export async function getServerProducts(page: number, limit: number, categories?
     const queryParams = {
       page: page,
       limit: limit,
-      categories: categories
+      categoriesNames: categories
     }
     const responce = await apiClient('allProducts', 'GET', queryParams)
     return responce

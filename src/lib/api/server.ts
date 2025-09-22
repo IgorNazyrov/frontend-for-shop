@@ -3,7 +3,7 @@ export const apiClient = (
   method: string,
   queryParams = {},
   pathParams = {},
-  body = null
+  body: FormData | string | null = null
 ) => {
   const baseUrl = "http://localhost:3001/";
 
@@ -42,15 +42,17 @@ export const apiClient = (
     finalUrl += `?${queryString}`;
   }
 
-  const headers = {
-    "Content-Type": "application/json",
-  };
+  const headers: HeadersInit = {};
+
+  if (body && typeof body === "string") {
+    headers["Content-Type"] = "application/json";
+  }
 
   return fetch(`${baseUrl}${finalUrl}`, {
     method: method,
     headers: headers,
     credentials: "include",
-    body: body ? JSON.stringify(body) : null,
+    body: body,
   }).then(async (responce) => {
     if (!responce.ok) {
       throw new Error(`HTTP error! status: ${responce.status}`);

@@ -15,7 +15,7 @@ export default function CartTotal({price}: {price: number}) {
         <span>Total</span>
         <span>{price}</span>
       </div>
-      <Link href={}>
+      <Link href={''}>
         <Button>Place an order</Button>
       </Link>
     </section>

@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import styles from "./Selects.module.css";
 import React, { useState, useEffect, useRef, useCallback } from "react";
@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 interface SelectProps {
   name: string;
   options: string[];
-  value: string[];
+  value: string[] | undefined;
   onChange: (event: { target: { name: string; value: string[] } }) => void;
 }
 
@@ -20,12 +20,20 @@ export const MultiSelect = ({
   const [crossInstead, setCrossInstead] = useState(false);
   const selectRef = useRef<HTMLDivElement | null>(null);
 
-  const handleSelect = (val: string) => {
-    const newValue = value.includes(val)
-      ? value.filter((v) => v !== val)
-      : [...value, val];
+  console.log(value);
 
-    onChange({ target: { name, value: newValue } });
+  const handleSelect = (val: string) => {
+    if (value !== undefined) {
+      const currentValues = Array.isArray(value)
+        ? value.flatMap((v) => (v.includes(",") ? v.split(",") : v))
+        : [];
+
+      const newValue = currentValues.includes(val)
+        ? currentValues.filter((v: string) => v !== val)
+        : [...currentValues, val];
+
+      onChange({ target: { name, value: newValue } });
+    }
   };
 
   const handleReset = (e: React.MouseEvent<HTMLSpanElement>) => {
@@ -34,7 +42,9 @@ export const MultiSelect = ({
   };
 
   useEffect(() => {
-    setCrossInstead(value.length === 0 && value !== undefined);
+    if (value !== undefined) {
+      setCrossInstead(value.length === 0 && value !== undefined);
+    }
   }, [value]);
 
   useEffect(() => {
@@ -58,13 +68,13 @@ export const MultiSelect = ({
     setIsOpen((prev) => !prev);
   }, []);
 
-  console.log(value)
-
   return (
     <div className={styles.selectContainer} ref={selectRef}>
       <div className={styles.selectHeader} onClick={toggleIsOpen}>
         {/* {value || options.find((opt) => opt === "")} */}
-        {Array.isArray(value) && value.length > 0 ? value.join(", ") : "Select options"}
+        {Array.isArray(value) && value.length > 0
+          ? value.join(", ")
+          : "Select options"}
         {crossInstead ? (
           <span className={styles.selectCross} onClick={handleReset}>
             ×
@@ -80,21 +90,24 @@ export const MultiSelect = ({
         )}
       </div>
 
-      {isOpen && options !== undefined && Array.isArray(options) && Array.isArray(value) && (
-        <ul className={styles.optionList}>
-          {options.map((option) => (
-            <li
-              key={option}
-              className={`${styles.optionItem} ${
-                value.includes(option) ? styles.selectedOptionItem : ""
-              }`}
-              onClick={() => handleSelect(option)}
-            >
-              {option}
-            </li>
-          ))}
-        </ul>
-      )}
+      {isOpen &&
+        options !== undefined &&
+        Array.isArray(options) &&
+        Array.isArray(value) && (
+          <ul className={styles.optionList}>
+            {options.map((option) => (
+              <li
+                key={option}
+                className={`${styles.optionItem} ${
+                  value.includes(option) ? styles.selectedOptionItem : ""
+                }`}
+                onClick={() => handleSelect(option)}
+              >
+                {option}
+              </li>
+            ))}
+          </ul>
+        )}
     </div>
   );
 };

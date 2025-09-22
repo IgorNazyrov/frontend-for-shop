@@ -2,9 +2,9 @@
 
 import { CartItem } from "@/types/cardTypes";
 import Image from "next/image";
-import reason from "../../../../public/image/reason.png"
-import { PlusOutlined, MinusOutlined, DeleteOutlined } from '@ant-design/icons'
-import { addToCart, removeAllQuanitiFromCart, removeFromCart } from "@/store/cartSlice";
+import reason from "../../../../../public/image/Reason.png"
+import { PlusOutlined, MinusOutlined } from '@ant-design/icons'
+import { addToCart, removeFromCart } from "@/store/cartSlice";
 import { useDispatch } from "react-redux";
 
 interface ProductInCartProps {
@@ -39,9 +39,6 @@ export default function ProdctInCart({product}: ProductInCartProps) {
       <div>
         {product.price}$
       </div>
-      <button onClick={() => dispatch(removeAllQuanitiFromCart(product))}>
-        <DeleteOutlined />
-      </button>
     </div>
   );
 }

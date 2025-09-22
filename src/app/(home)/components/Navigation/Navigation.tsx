@@ -7,12 +7,12 @@ import { useRef } from "react";
 export default function Navigation() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const categories = [
-    { name: "Electronics", href: "/category/electronics" },
-    { name: "Cloth", href: "/category/cloth" },
-    { name: "Home", href: "/category/home" },
-    { name: "Automotive", href: "/category/automotive" },
-    { name: "Baby", href: "/category/baby" },
-    { name: "Furniture", href: "/category/furniture" },
+    { name: "Electronics", href: "/category?categoriesNames=electronics" },
+    { name: "Cloth", href: "/category?categoriesNames=cloth" },
+    { name: "Home", href: "/category?categoriesNames=home" },
+    { name: "Automotive", href: "/category?categoriesNames=automotive" },
+    { name: "Baby", href: "/category?categoriesNames=baby" },
+    { name: "Furniture", href: "/category?categoriesNames=furniture" },
   ];
   // const [isClient, setIsClient] = useState(false);
   

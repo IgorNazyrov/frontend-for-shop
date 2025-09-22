@@ -1,5 +1,4 @@
 import Navigation from "./(home)/components/Navigation/Navigation";
-// import { FilterOutlined } from '@ant-design/icons'
 import { getServerProducts } from "@/lib/api/serverProducts";
 import { InfiniteScrollProducts } from "./components/InfiniteScrollProducts/InifiniteScrollProducts";
 import { CheapAndTop } from "./(home)/components/CheapAndTop/CheapAndTop";

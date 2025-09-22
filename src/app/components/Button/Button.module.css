@@ -1,6 +1,6 @@
 .Button {
   padding: 14px 26px;
-  background: #4caf50;
+  background: rgb(0, 91, 255);
   color: white;
   border: none;
   border-radius: 8px;
@@ -8,11 +8,9 @@
   font-weight: bold;
   cursor: pointer;
   position: relative;
-  box-shadow: 0 4px 0 #2e7d32, 0 5px 10px rgba(0, 0, 0, 0.2);
-  transition: all 0.1s;
+  transition: all 0.3s;
 }
 
 .Button:hover {
-  top: 4px;
-  box-shadow: 0 0 0 #2e7d32, 0 2px 5px rgba(0, 0, 0, 0.2);
+  background: rgb(37, 113, 255);
 }/*# sourceMappingURL=Button.module.css.map */

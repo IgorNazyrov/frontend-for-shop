@@ -3,7 +3,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { CartItem } from "../types/cardTypes";
-import type { Product } from "../types/apiTypes";
+import type { Product } from "../types/productTypes";
 
 const getInitialState = (): CartItem[] => {
   if (typeof window !== "undefined") {

@@ -118,6 +118,7 @@ span {
 .custom-icon {
   font-size: 20px;
   cursor: pointer;
+  color: #434343;
 }
 @media (min-width: 768px) {
   .custom-icon {

@@ -67,6 +67,7 @@ span {
 .custom-icon {
   font-size: 20px;
   cursor: pointer;
+  color: #434343;
 
   @include media("tablet") {
     font-size: 22px;
